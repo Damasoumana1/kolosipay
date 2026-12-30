@@ -1,0 +1,9 @@
+duckdb
+pandas
+scikit-learn
+matplotlib
+networkx
+ipykernel
+nbclient
+nbformat
+pyarrow
