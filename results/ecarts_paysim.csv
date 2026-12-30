@@ -1,0 +1,11 @@
+jeu,methode_1,methode_2,ecart_moyen,ic_bas,ic_haut
+paysim,Montant décroissant,Régression logistique,-0.057018,-0.075117,-0.042969
+paysim,Montant décroissant,Isolation Forest,0.070468,0.04515,0.10031
+paysim,Montant décroissant,Random Forest,-0.288743,-0.310678,-0.266401
+paysim,Montant décroissant,Gradient boosting,-0.293905,-0.316851,-0.271038
+paysim,Régression logistique,Isolation Forest,0.127486,0.096248,0.160968
+paysim,Régression logistique,Random Forest,-0.231725,-0.250396,-0.212636
+paysim,Régression logistique,Gradient boosting,-0.236886,-0.253674,-0.220769
+paysim,Isolation Forest,Random Forest,-0.359211,-0.392087,-0.323352
+paysim,Isolation Forest,Gradient boosting,-0.364373,-0.3989,-0.328888
+paysim,Random Forest,Gradient boosting,-0.005162,-0.011934,0.000825

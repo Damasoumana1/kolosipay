@@ -1,0 +1,6 @@
+jeu,variables,methode,taux_fraude,PR-AUC,ROC-AUC,P@1000,montant_intercepte,ic_bas,ic_haut,ecart_type_graines
+paysim,Référence,Montant décroissant,0.007218,0.078397,0.698477,0.305,0.449095,0.055296,0.112633,0.0
+paysim,Référence,Régression logistique,0.007218,0.134362,0.834855,0.331,0.346952,0.105611,0.172901,0.0
+paysim,Référence,Isolation Forest,0.007218,0.010791,0.655398,0.0078,0.003704,0.008826,0.013414,0.000328
+paysim,Référence,Random Forest,0.007218,0.368289,0.901819,0.7826,0.512228,0.333096,0.405163,0.000947
+paysim,Référence,Gradient boosting,0.007218,0.373412,0.918908,0.7476,0.455586,0.338299,0.411371,0.001983

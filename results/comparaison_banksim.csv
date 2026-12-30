@@ -1,0 +1,9 @@
+jeu,variables,methode,taux_fraude,PR-AUC,ROC-AUC,P@1000,montant_intercepte,ic_bas,ic_haut,ecart_type_graines
+banksim,Référence,Montant décroissant,0.011106,0.70534,0.944663,0.967,0.674237,0.690018,0.720586,0.0
+banksim,Référence,Régression logistique,0.011106,0.765209,0.964027,0.971,0.644993,0.752379,0.778706,0.0
+banksim,Référence,Isolation Forest,0.011106,0.416832,0.947783,0.777,0.326894,0.402405,0.432536,0.019899
+banksim,Référence,Random Forest,0.011106,0.79933,0.97008,0.9896,0.445465,0.787081,0.81186,0.000935
+banksim,Référence,Gradient boosting,0.011106,0.785779,0.98115,0.9826,0.474653,0.773999,0.798771,0.002838
+banksim,Montant seul,Gradient boosting,0.011106,0.664987,0.940627,0.9666,0.668217,0.649127,0.681459,0.001209
+banksim,Référence + historique commerçant,Gradient boosting,0.011106,0.895493,0.996807,0.995,0.458722,0.885489,0.905348,0.003486
+banksim,Référence + catégorie,Gradient boosting,0.011106,0.861993,0.996069,0.9976,0.386813,0.853309,0.872051,0.002412
