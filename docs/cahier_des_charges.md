@@ -3,7 +3,7 @@
 **Intelligent Digital Payment Monitoring & Fraud Detection Platform**
 Détecter. Analyser. Expliquer. Sécuriser.
 
-Version 0.1, 30 décembre 2026
+Version 0.2, 30 décembre 2026
 
 ## 1. Problème
 
@@ -30,11 +30,11 @@ Aucune source publique identifiée ne représente les transactions réelles de P
 |---|---|---|---|
 | A | PaySim | Fraude mobile money | Présent, audité |
 | B | IBM AML-Data, version HI-Small | Réseaux suspects, circuits | Présent, audité |
-| C | BankSim (594 643 paiements, 7 200 fraudes [3]) | Réplication du protocole | À télécharger |
+| C | BankSim (594 643 paiements, 7 200 fraudes [3]) | Réplication du protocole | Présent, audité, expérience terminée |
 
 **Pourquoi AML-Data plutôt qu'AMLSim.** AMLSim est un générateur qui demande Java 8, Python 3.7 et NetworkX 1.11 [4]. Le dépôt AML-Data ne contient lui-même qu'un README ; il renvoie vers Kaggle, où se trouvent les transactions étiquetées, sous licence CDLA-Sharing-1.0 [5]. AMLSim reste une option pour créer des scénarios sur mesure.
 
-**Licences.** Celles de PaySim et de BankSim sont à vérifier sur leur page Kaggle avant toute redistribution. Aucun jeu de données n'est versé dans le dépôt Git.
+**Licences.** PaySim est sous CC BY-SA 4.0 et BankSim sous CC BY-NC-SA 4.0, qui interdit l'usage commercial. Aucun jeu de données n'est versé dans le dépôt Git.
 
 ### 3.1 Audit de PaySim
 
@@ -70,11 +70,27 @@ La dernière ligne est la référence à battre. L'historique du destinataire am
 
 L'entraînement garde toutes les fraudes et 300 000 transactions normales tirées au hasard ; le test est complet. Les hyperparamètres ne sont pas optimisés.
 
+### 3.4 Audit de BankSim et résultats de l'expérience C
+
+BankSim contient 594 643 paiements de 4 112 clients chez 50 commerçants, sur 180 jours, dont 7 200 fraudes (1,21 %). Le simulateur injecte exactement 40 fraudes par jour. 20 commerçants n'en ont aucune, et le transport, 85 % des paiements, n'en contient pas. La catégorie et le commerçant sont donc exclus de la référence.
+
+Cinq méthodes sont comparées avec les mêmes réglages sur les deux jeux. PR-AUC et intervalle à 95 % :
+
+| Méthode | PaySim | BankSim |
+|---|---|---|
+| Gradient boosting | 0,373 [0,338 ; 0,411] | 0,786 [0,774 ; 0,799] |
+| Random Forest | 0,368 [0,333 ; 0,405] | 0,799 [0,787 ; 0,812] |
+| Régression logistique | 0,134 [0,106 ; 0,173] | 0,765 [0,752 ; 0,779] |
+| Tri par montant | 0,078 [0,055 ; 0,113] | 0,705 [0,690 ; 0,721] |
+| Isolation Forest | 0,011 [0,009 ; 0,013] | 0,417 [0,402 ; 0,433] |
+
+**Réponse à Q3.** La hiérarchie des familles de méthodes se conserve ; le niveau de performance, non. Aucun modèle ne dépasse encore la référence PaySim de 0,373. Détails dans `notebooks/02_experience_C_banksim.ipynb`.
+
 ## 4. Protocole expérimental
 
 **Règles communes**
 
-- Découpage chronologique en entraînement, validation et test. Le test sert une seule fois.
+- Découpage chronologique en entraînement, validation et test. Tant qu'aucun hyperparamètre n'est réglé, comme dans l'expérience C, la validation est omise.
 - Chaque variable est calculée uniquement à partir du passé strict de la transaction.
 - Toute variable suspecte de fuite est documentée. Les résultats sont donnés avec et sans elle.
 - Au moins cinq graines, avec intervalles de confiance par bootstrap.
@@ -165,7 +181,7 @@ Le nom affiché est toujours KɔlɔsiPay. Le paquet Python et le dépôt s'appel
 
 1. BCEAO, [Rapport annuel sur les services financiers numériques dans l'UEMOA, 2024](https://www.bceao.int/fr/publications/rapport-annuel-sur-les-services-financiers-numeriques-dans-luemoa-2024), p. 9, 17 et 27.
 2. BCEAO, [Lancement officiel de PI-SPI](https://www.bceao.int/fr/content/lancement-officiel-de-la-plateforme-interoperable-du-systeme-de-paiement-instantane-pi-spi).
-3. Lopez-Rojas et Axelsson, [BankSim, EMSS 2014](https://msc-les.org/proceedings/emss/emss2014/emss2014_144.html). Effectifs repris de publications secondaires, à vérifier au téléchargement.
+3. Lopez-Rojas et Axelsson, [BankSim, EMSS 2014](https://msc-les.org/proceedings/emss/emss2014/emss2014_144.html). [Données sur Kaggle](https://www.kaggle.com/datasets/ealaxi/banksim1).
 4. IBM, [AMLSim](https://github.com/IBM-Labs/AMLSim).
 5. IBM, [AML-Data](https://github.com/IBM-Labs/AML-Data) ; [données sur Kaggle](https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml) ; Altman et al., [article NeurIPS 2023](https://arxiv.org/abs/2306.16424).
 6. Lopez-Rojas, Elmir et Axelsson, « PaySim: A financial mobile money simulator for fraud detection », EMSS 2016 ; [dépôt PaySim](https://github.com/EdgarLopezPhD/PaySim).
