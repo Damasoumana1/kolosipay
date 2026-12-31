@@ -7,3 +7,5 @@ ipykernel
 nbclient
 nbformat
 pyarrow
+numba
+igraph

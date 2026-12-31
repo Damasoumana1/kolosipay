@@ -25,13 +25,17 @@ JEUX = {
 METHODES = ["Montant décroissant", "Régression logistique", "Isolation Forest", "Random Forest", "Gradient boosting"]
 DETERMINISTES = {"Montant décroissant", "Régression logistique"}
 
+def par_blocs(f, x, taille=200_000):
+    """Predit par blocs : meme resultat, memoire bornee."""
+    return np.concatenate([f(x.iloc[i:i + taille]) for i in range(0, len(x), taille)])
+
 def scores(methode, train, test, f, graine):
     if methode == "Montant décroissant":
         return test.amount.to_numpy()
     if methode == "Isolation Forest":  # sans etiquettes : tirage au taux de fraude naturel
         x = train.sample(min(len(train), MAX_NORMALES), random_state=graine)
         m = make_pipeline(SimpleImputer(strategy="constant", fill_value=-1), IsolationForest(n_estimators=200, random_state=graine)).fit(x[f])
-        return -m.score_samples(test[f])
+        return -par_blocs(m.score_samples, test[f])
     neg = train[train.y == 0]
     x = pd.concat([train[train.y == 1], neg.sample(min(len(neg), MAX_NORMALES), random_state=0)])
     if methode == "Régression logistique":
@@ -42,7 +46,8 @@ def scores(methode, train, test, f, graine):
                           RandomForestClassifier(n_estimators=100, min_samples_leaf=20, random_state=graine))
     else:
         m = HistGradientBoostingClassifier(max_iter=200, learning_rate=0.05, early_stopping=True, random_state=graine)
-    return m.fit(x[f], x.y).predict_proba(test[f])[:, 1]
+    m.fit(x[f], x.y)
+    return par_blocs(lambda b: m.predict_proba(b)[:, 1], test[f])
 
 def ap_ponderees(y, p, pas, poids):
     """PR-AUC exacte pour chaque tirage ; les ex aequo sont regroupes comme dans scikit-learn.

@@ -12,7 +12,7 @@ KɔlɔsiPay est un prototype de recherche sur la surveillance des paiements num�
 | Volet | Données | État |
 |---|---|---|
 | A. Fraude mobile money | PaySim | Audit et première comparaison terminés |
-| B. Réseaux de blanchiment | IBM AML HI-Small | Audit terminé, modèles à venir |
+| B. Réseaux de blanchiment | IBM AML HI-Small | Moteur de graphe testé, évaluation en cours |
 | C. Réplication sur un autre environnement | BankSim | Terminé |
 | Alertes explicables, API, interface analyste | | À venir |
 
