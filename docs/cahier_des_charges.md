@@ -3,7 +3,7 @@
 **Intelligent Digital Payment Monitoring & Fraud Detection Platform**
 Détecter. Analyser. Expliquer. Sécuriser.
 
-Version 0.2, 30 décembre 2026
+Version 0.3, 31 décembre 2026
 
 ## 1. Problème
 
@@ -29,7 +29,7 @@ Aucune source publique identifiée ne représente les transactions réelles de P
 | Expérience | Jeu de données | Usage | Statut |
 |---|---|---|---|
 | A | PaySim | Fraude mobile money | Présent, audité |
-| B | IBM AML-Data, version HI-Small | Réseaux suspects, circuits | Présent, audité |
+| B | IBM AML-Data, version HI-Small | Réseaux suspects, circuits | Présent, audité, expérience terminée |
 | C | BankSim (594 643 paiements, 7 200 fraudes [3]) | Réplication du protocole | Présent, audité, expérience terminée |
 
 **Pourquoi AML-Data plutôt qu'AMLSim.** AMLSim est un générateur qui demande Java 8, Python 3.7 et NetworkX 1.11 [4]. Le dépôt AML-Data ne contient lui-même qu'un README ; il renvoie vers Kaggle, où se trouvent les transactions étiquetées, sous licence CDLA-Sharing-1.0 [5]. AMLSim reste une option pour créer des scénarios sur mesure.
@@ -86,6 +86,20 @@ Cinq méthodes sont comparées avec les mêmes réglages sur les deux jeux. PR-A
 
 **Réponse à Q3.** La hiérarchie des familles de méthodes se conserve ; le niveau de performance, non. Aucun modèle ne dépasse encore la référence PaySim de 0,373. Détails dans `notebooks/02_experience_C_banksim.ipynb`.
 
+### 3.5 Résultats de l'expérience B
+
+L'étude porte sur 4 486 418 transactions entre comptes différents, du 1er au 10 septembre : entraînement sur les jours 1 à 5, test sur les jours 6 à 10. Le mode de paiement et la devise sont exclus de la comparaison principale. PR-AUC du gradient boosting et intervalle à 95 % :
+
+| Variables | PR-AUC |
+|---|---|
+| Transaction et historique | 0,082 [0,068 ; 0,097] |
+| + première relation | 0,267 [0,244 ; 0,290] |
+| + voisinage | 0,311 [0,287 ; 0,337] |
+| + voisinage et motifs | 0,323 [0,297 ; 0,351] |
+| + graphe complet | 0,362 [0,334 ; 0,387] |
+
+**Réponse à Q2.** Le graphe améliore nettement la détection (+0,279). Les deux tiers de ce gain viennent de la première relation entre deux comptes ; le reste du graphe ajoute 0,094 [0,078 ; 0,110]. Le blanchiment sans motif décrit reste presque invisible : 9 % retrouvés avec 5 000 alertes. Détails dans `notebooks/03_experience_B_graphes.ipynb`.
+
 ## 4. Protocole expérimental
 
 **Règles communes**
@@ -102,7 +116,7 @@ Cinq méthodes sont comparées avec les mêmes réglages sur les deux jeux. PR-A
 | Référence | Règles métier, régression logistique |
 | Non supervisée | Isolation Forest, autre détecteur d'anomalies |
 | Supervisée | Random Forest, gradient boosting |
-| Graphe (expérience B) | Degrés, PageRank, communautés, cycles temporels, puis gradient boosting |
+| Graphe (expérience B) | Première relation, degrés, PageRank, communautés, cycles temporels, puis gradient boosting ou Random Forest |
 | Option | GNN, sur GPU externe |
 
 **Métriques.** Principale : PR-AUC. Opérationnelles : précision et rappel pour un budget d'alertes fixé, montant frauduleux intercepté, latence. Le ROC-AUC est donné à titre indicatif.
@@ -140,7 +154,7 @@ Données brutes -> Contrôle qualité -> Parquet / DuckDB
 |---|---|
 | Données | DuckDB, Parquet |
 | Modèles | scikit-learn, LightGBM |
-| Graphes | igraph |
+| Graphes | Moteur causal en Numba, igraph |
 | Explications | SHAP |
 | Service | FastAPI |
 | Interface | Streamlit |

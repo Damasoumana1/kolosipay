@@ -1,0 +1,73 @@
+variables,motif,n,R@1000,R@5000,R@20000
+Transaction + historique,(sans motif décrit),960,0.008333,0.052292,0.165417
+Transaction + historique,RANDOM,103,0.137864,0.287379,0.500971
+Transaction + historique,STACK,297,0.143434,0.33064,0.551515
+Transaction + historique,SCATTER-GATHER,313,0.167412,0.336741,0.589776
+Transaction + historique,GATHER-SCATTER,279,0.134767,0.301075,0.509677
+Transaction + historique,CYCLE,149,0.111409,0.261745,0.47651
+Transaction + historique,FAN-IN,159,0.223899,0.438994,0.626415
+Transaction + historique,BIPARTITE,112,0.158929,0.335714,0.514286
+Transaction + historique,FAN-OUT,148,0.067568,0.213514,0.522973
++ relation nouvelle,(sans motif décrit),960,0.013333,0.084792,0.267083
++ relation nouvelle,RANDOM,103,0.308738,0.520388,0.704854
++ relation nouvelle,STACK,297,0.348822,0.610101,0.746128
++ relation nouvelle,SCATTER-GATHER,313,0.416613,0.651118,0.817891
++ relation nouvelle,GATHER-SCATTER,279,0.354122,0.536918,0.698208
++ relation nouvelle,CYCLE,149,0.350336,0.554362,0.69396
++ relation nouvelle,FAN-IN,159,0.403774,0.661635,0.8
++ relation nouvelle,BIPARTITE,112,0.389286,0.635714,0.721429
++ relation nouvelle,FAN-OUT,148,0.328378,0.513514,0.694595
++ voisinage,(sans motif décrit),960,0.010208,0.08875,0.260417
++ voisinage,RANDOM,103,0.287379,0.576699,0.741748
++ voisinage,STACK,297,0.345455,0.614141,0.792593
++ voisinage,SCATTER-GATHER,313,0.480511,0.676677,0.838339
++ voisinage,GATHER-SCATTER,279,0.440143,0.6681,0.86595
++ voisinage,CYCLE,149,0.33557,0.546309,0.773154
++ voisinage,FAN-IN,159,0.589937,0.724528,0.87044
++ voisinage,BIPARTITE,112,0.378571,0.617857,0.771429
++ voisinage,FAN-OUT,148,0.298649,0.518919,0.732432
++ voisinage + motifs,(sans motif décrit),960,0.014375,0.105,0.277708
++ voisinage + motifs,RANDOM,103,0.267961,0.627184,0.786408
++ voisinage + motifs,STACK,297,0.325253,0.645118,0.816835
++ voisinage + motifs,SCATTER-GATHER,313,0.488818,0.73738,0.872843
++ voisinage + motifs,GATHER-SCATTER,279,0.444444,0.697491,0.89319
++ voisinage + motifs,CYCLE,149,0.314094,0.601342,0.794631
++ voisinage + motifs,FAN-IN,159,0.554717,0.758491,0.906918
++ voisinage + motifs,BIPARTITE,112,0.360714,0.642857,0.794643
++ voisinage + motifs,FAN-OUT,148,0.306757,0.601351,0.793243
++ graphe complet,(sans motif décrit),960,0.014583,0.091042,0.285
++ graphe complet,RANDOM,103,0.300971,0.638835,0.836893
++ graphe complet,STACK,297,0.40404,0.754882,0.894949
++ graphe complet,SCATTER-GATHER,313,0.499681,0.812141,0.921406
++ graphe complet,GATHER-SCATTER,279,0.493907,0.777778,0.924014
++ graphe complet,CYCLE,149,0.303356,0.651007,0.834899
++ graphe complet,FAN-IN,159,0.500629,0.797484,0.933333
++ graphe complet,BIPARTITE,112,0.3,0.703571,0.853571
++ graphe complet,FAN-OUT,148,0.328378,0.651351,0.822973
+Graphe complet sans relation nouvelle,(sans motif décrit),960,0.012292,0.072708,0.2525
+Graphe complet sans relation nouvelle,RANDOM,103,0.143689,0.518447,0.745631
+Graphe complet sans relation nouvelle,STACK,297,0.237037,0.536027,0.744108
+Graphe complet sans relation nouvelle,SCATTER-GATHER,313,0.435783,0.674121,0.807029
+Graphe complet sans relation nouvelle,GATHER-SCATTER,279,0.365591,0.688172,0.861649
+Graphe complet sans relation nouvelle,CYCLE,149,0.138255,0.42953,0.661745
+Graphe complet sans relation nouvelle,FAN-IN,159,0.397484,0.69434,0.833962
+Graphe complet sans relation nouvelle,BIPARTITE,112,0.153571,0.466071,0.694643
+Graphe complet sans relation nouvelle,FAN-OUT,148,0.227027,0.478378,0.695946
+Référence avec raccourcis,(sans motif décrit),960,0.012083,0.065833,0.261458
+Référence avec raccourcis,RANDOM,103,0.178641,0.462136,0.763107
+Référence avec raccourcis,STACK,297,0.257912,0.553535,0.791246
+Référence avec raccourcis,SCATTER-GATHER,313,0.281789,0.584026,0.810863
+Référence avec raccourcis,GATHER-SCATTER,279,0.267384,0.554839,0.798566
+Référence avec raccourcis,CYCLE,149,0.189262,0.502013,0.766443
+Référence avec raccourcis,FAN-IN,159,0.354717,0.650314,0.856604
+Référence avec raccourcis,BIPARTITE,112,0.246429,0.532143,0.783929
+Référence avec raccourcis,FAN-OUT,148,0.216216,0.572973,0.855405
+Graphe complet avec raccourcis,(sans motif décrit),960,0.010417,0.104167,0.362083
+Graphe complet avec raccourcis,RANDOM,103,0.273786,0.739806,0.918447
+Graphe complet avec raccourcis,STACK,297,0.374411,0.775084,0.93064
+Graphe complet avec raccourcis,SCATTER-GATHER,313,0.521406,0.835144,0.959105
+Graphe complet avec raccourcis,GATHER-SCATTER,279,0.533333,0.867384,0.962724
+Graphe complet avec raccourcis,CYCLE,149,0.330201,0.73557,0.926174
+Graphe complet avec raccourcis,FAN-IN,159,0.566038,0.87044,0.954717
+Graphe complet avec raccourcis,BIPARTITE,112,0.326786,0.7625,0.926786
+Graphe complet avec raccourcis,FAN-OUT,148,0.382432,0.793243,0.941892

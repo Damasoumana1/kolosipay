@@ -1,0 +1,12 @@
+variante,base,gain,ic_bas,ic_haut
+Transaction + historique / Gradient boosting,Transaction + historique / Montant décroissant,0.079889,0.066043,0.094636
++ relation nouvelle / Gradient boosting,Transaction + historique / Gradient boosting,0.184849,0.166738,0.201183
++ voisinage / Gradient boosting,+ relation nouvelle / Gradient boosting,0.043748,0.034131,0.053441
++ voisinage + motifs / Gradient boosting,+ voisinage / Gradient boosting,0.011784,0.001315,0.021963
++ graphe complet / Gradient boosting,+ voisinage + motifs / Gradient boosting,0.038883,0.026208,0.05194
++ graphe complet / Gradient boosting,Transaction + historique / Gradient boosting,0.279263,0.256243,0.300579
++ graphe complet / Gradient boosting,+ relation nouvelle / Gradient boosting,0.094414,0.077842,0.110443
+Graphe complet sans relation nouvelle / Gradient boosting,Transaction + historique / Gradient boosting,0.152171,0.13438,0.168853
++ graphe complet / Random Forest,Transaction + historique / Random Forest,0.274384,0.252346,0.297037
+Référence avec raccourcis / Gradient boosting,Transaction + historique / Gradient boosting,0.101811,0.091155,0.113596
+Graphe complet avec raccourcis / Gradient boosting,Référence avec raccourcis / Gradient boosting,0.207378,0.186692,0.225274
